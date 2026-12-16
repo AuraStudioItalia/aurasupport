@@ -1,0 +1,39 @@
+# Rigenera docs/index.json (l'indice della ricerca) quando cambiano i documenti.
+name: Indice dei documenti
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '!docs/index.json'
+      - 'build-docs.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-index
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node build-docs.mjs
+      - name: Salva l'indice aggiornato
+        run: |
+          if git diff --quiet -- docs/index.json; then
+            echo "Indice già aggiornato."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add docs/index.json
+          git commit -m "Aggiorna l'indice dei documenti"
+          git push

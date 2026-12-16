@@ -1,0 +1,150 @@
+{
+ "categories": [
+  "Account e accesso",
+  "App e servizi",
+  "Community",
+  "Contatti",
+  "Nyra"
+ ],
+ "docs": [
+  {
+   "category": "Account e accesso",
+   "title": "Account disabilitato",
+   "file": "account-disabilitato.md",
+   "path": "Account e accesso/account-disabilitato.md",
+   "description": "Se non riesci più ad accedere e ricevi un messaggio di account bloccato o disabilitato, il sistema ha rilevato un'attività che viola i Termini di Servizio di Aura.",
+   "headings": [
+    "Le cause più comuni",
+    "Exploit e strumenti non autorizzati",
+    "Attività di spam",
+    "Accessi anomali",
+    "Violazione dei Termini",
+    "Cosa puoi fare"
+   ],
+   "text": "Se non riesci più ad accedere e ricevi un messaggio di account bloccato o disabilitato, il sistema ha rilevato un'attività che viola i Termini di Servizio di Aura. Le cause più comuni Exploit e strumenti non autorizzati Uso di software di terze parti per alterare il funzionamento del servizio. Attività di spam Creazione massiva di account o invio di messaggi non richiesti. Accessi anomali Attività sospette o accessi da posizioni insolite, che fanno pensare a un account compromesso. Violazione dei Termini Comportamento scorretto verso altri utenti o verso la piattaforma. Cosa puoi fare Rileggi i Termini di Servizio per capire quale regola potrebbe essere stata violata. Se pensi che si tratti di un errore, scrivi a support@aurastudioitalia.it indicando l'email del tuo account. Non creare un nuovo account per aggirare il blocco: verrebbe disabilitato anche quello."
+  },
+  {
+   "category": "Account e accesso",
+   "title": "Non riesco ad accedere al mio account",
+   "file": "non-riesco-ad-accedere.md",
+   "path": "Account e accesso/non-riesco-ad-accedere.md",
+   "description": "Se non riesci a entrare nel tuo Account Aura, segui questi controlli in ordine: nella maggior parte dei casi il problema si risolve in pochi minuti.",
+   "headings": [
+    "Controlla email e password",
+    "Hai dimenticato la password?",
+    "Prova a pulire il browser",
+    "Verifica che il servizio sia attivo",
+    "L'account è stato bloccato?",
+    "Ancora niente?"
+   ],
+   "text": "Se non riesci a entrare nel tuo Account Aura, segui questi controlli in ordine: nella maggior parte dei casi il problema si risolve in pochi minuti. 1. Controlla email e password Assicurati di usare la stessa email con cui ti sei registrato. Controlla che il Blocco maiuscole sia disattivato e che non ci siano spazi prima o dopo l'email. Se hai effettuato la registrazione con un altro metodo di accesso, usa lo stesso anche questa volta. 2. Hai dimenticato la password? Reimpostala dalla schermata di login con Ho dimenticato la password. Trovi tutti i passaggi in Recupero password. 3. Prova a pulire il browser Chiudi e riapri il browser, oppure prova in una finestra in incognito. Se in incognito funziona, cancella cookie e dati dei siti di aurastudioitalia.it nel browser normale. Disattiva per un attimo le estensioni che bloccano script o cookie: possono impedire l'accesso. 4. Verifica che il servizio sia attivo Se l'accesso non funziona per nessuna app di Aura, potrebbe trattarsi di un problema temporaneo dei nostri servizi. Leggi Un servizio Aura è offline o non funziona. 5. L'account è stato bloccato? Se ricevi un messaggio di account bloccato o disabilitato, leggi Account disabilitato. Ancora niente? Scrivi a support@aurastudioitalia.it indicando: l'email del tuo account; l'app da cui provi ad accedere e il dispositivo o browser che usi; il messaggio di errore che vedi (uno screenshot aiuta molto). Non inviare mai la tua password, né via email né su Discord: lo staff non te la chiederà mai."
+  },
+  {
+   "category": "Account e accesso",
+   "title": "Recupero password",
+   "file": "recupero-password.md",
+   "path": "Account e accesso/recupero-password.md",
+   "description": "Hai dimenticato la password del tuo Account Aura? Puoi reimpostarla in pochi minuti, in autonomia.",
+   "headings": [
+    "Come reimpostare la password",
+    "Sicurezza e crittografia"
+   ],
+   "text": "Hai dimenticato la password del tuo Account Aura? Puoi reimpostarla in pochi minuti, in autonomia. Come reimpostare la password Apri la schermata di Login dell'app o del servizio Aura che stai usando (ad esempio dalla Launchboard). Tocca Ho dimenticato la password. Inserisci l'email associata al tuo account e segui le istruzioni che ricevi per posta. Se l'email non arriva entro qualche minuto, controlla anche la cartella Spam o Promozioni. Sicurezza e crittografia Per la tua protezione le password sono crittografate. Nessuno, nemmeno il team di Aura, può vederle o reimpostarle a mano: il processo è interamente automatizzato. Se non hai più accesso all'email associata all'account, contatta il supporto dall'indirizzo con cui ti sei registrato, se possibile."
+  },
+  {
+   "category": "App e servizi",
+   "title": "Come usare Aura Docs",
+   "file": "come-usare-docs.md",
+   "path": "App e servizi/come-usare-docs.md",
+   "description": "Aura Docs è l'app di Aura per scrivere appunti e documenti e ritrovarli salvati nel cloud, da qualsiasi dispositivo.",
+   "headings": [
+    "Creare un documento",
+    "Formattare il testo",
+    "Nyra dentro Docs",
+    "Condividere e collaborare",
+    "Importare ed esportare",
+    "Problemi?"
+   ],
+   "text": "Aura Docs è l'app di Aura per scrivere appunti e documenti e ritrovarli salvati nel cloud, da qualsiasi dispositivo. Creare un documento Apri Aura Docs e accedi con il tuo Account Aura. Crea un nuovo documento e inizia a scrivere: viene salvato nel cloud. Ritrova i tuoi documenti nella pagina principale; usa Cerca recenti per trovarli in fretta e le cartelle per tenerli in ordine. Formattare il testo Dalla barra degli strumenti puoi usare grassetto, corsivo, sottolineato, titoli (1, 2 e 3), elenchi puntati e numerati, citazioni, blocchi di codice, link e immagini, oltre a scegliere carattere, dimensione e allineamento. Nyra dentro Docs Apri l'Assistente Nyra AI dal documento per farti aiutare senza uscire dall'editor: chiedile di riassumere, correggere, riscrivere o rispondere a domande sul testo. Quando Nyra propone una modifica puoi vederne l'anteprima prima di applicarla. Da Nyra puoi anche salvare un testo direttamente in Aura Docs con Salva in Aura Docs. Condividere e collaborare Con Collaborazione puoi invitare altre persone come editor (possono modificare) o visualizzatori (possono solo leggere). Con Copia link pubblico ottieni un link che chiunque può aprire. I documenti che altri hanno condiviso con te si trovano in Condivisa con te. Importare ed esportare Importa documento: carica un file dal tuo dispositivo oppure da un link di Google Drive, Dropbox o Proton Drive (il file deve essere condiviso come \"Chiunque abbia il link\"). Esporta: scarica il documento in vari formati, tra cui PDF e Word, oppure nei formati di Aura Docs: ADXE: un documento modificabile, da riaprire in Aura Docs; ADXS: un documento sigillato, che non può più essere modificato. Utile quando vuoi consegnare una versione definitiva. Problemi? Se un documento non si salva o non si apre, leggi Un servizio Aura è offline o non funziona oppure scrivi a support@aurastudioitalia.it."
+  },
+  {
+   "category": "App e servizi",
+   "title": "Un servizio Aura è offline o non funziona",
+   "file": "servizio-offline.md",
+   "path": "App e servizi/servizio-offline.md",
+   "description": "Se un'app di Aura non si carica, è lenta o si comporta in modo strano, prima di tutto capiamo se il problema è sul tuo dispositivo o sui nostri servizi.",
+   "headings": [
+    "Il problema è solo tuo?",
+    "È un problema generale?",
+    "Segnala il problema"
+   ],
+   "text": "Se un'app di Aura non si carica, è lenta o si comporta in modo strano, prima di tutto capiamo se il problema è sul tuo dispositivo o sui nostri servizi. 1. Il problema è solo tuo? Ricarica la pagina (su computer prova Ctrl+Shift+R o Cmd+Shift+R per forzare l'aggiornamento). Prova da una finestra in incognito o da un altro browser. Prova da un altro dispositivo o con un'altra connessione (ad esempio passando dal Wi-Fi ai dati mobili). Disattiva per un attimo VPN, ad blocker e estensioni che bloccano script. Se in incognito o su un altro dispositivo funziona, cancella cache e cookie del sito nel browser che usi di solito. 2. È un problema generale? Se l'app non funziona da nessun dispositivo, potrebbe essere un disservizio temporaneo. Controlla lo stato attuale dei servizi Aura su status.aurastudioitalia.it: lì vedi subito se un servizio è offline o ha problemi noti. Puoi anche controllare gli annunci sul server Discord di Aura: se c'è un problema noto, lo staff lo comunica lì. In quel caso non serve fare nulla: stiamo già lavorando per risolverlo. Se stavi scrivendo qualcosa di importante, copialo in un posto sicuro prima di ricaricare la pagina. 3. Segnala il problema Se il problema persiste e non è già stato comunicato, scrivi a support@aurastudioitalia.it o allo staff su Discord. Per aiutarci a risolverlo in fretta indica: quale servizio (ad esempio Docs, Nyra, Launchboard) e il suo indirizzo; cosa succede: pagina bianca, errore, lentezza, dati che non si salvano…; da quando succede e se è un problema continuo o occasionale; dispositivo e browser che usi; uno screenshot dell'errore, se c'è."
+  },
+  {
+   "category": "Community",
+   "title": "Ban dalla community",
+   "file": "ban-dalla-community.md",
+   "path": "Community/ban-dalla-community.md",
+   "description": "Sei stato rimosso dai gruppi o dai canali della community Aura (WhatsApp, Telegram o Discord)? Ecco perché può succedere e cosa fare.",
+   "headings": [
+    "Perché si viene rimossi",
+    "Pensi che sia un errore?"
+   ],
+   "text": "Sei stato rimosso dai gruppi o dai canali della community Aura (WhatsApp, Telegram o Discord)? Ecco perché può succedere e cosa fare. Perché si viene rimossi Spam, flame o flood eccessivo nei canali. Uso di numeri VoIP o servizi temporanei. Account falsi o comportamenti automatizzati (bot). Linguaggio offensivo o atteggiamento tossico. Violazioni gravi dei Termini di Servizio di Aura. Le regole complete sono nel Regolamento della community. Pensi che sia un errore? Scrivi a support@aurastudioitalia.it spiegando cosa è successo e indicando il numero o il nome utente con cui eri nella community. Il team valuterà la tua richiesta."
+  },
+  {
+   "category": "Community",
+   "title": "Molestie e comportamenti scorretti su AuraVerse",
+   "file": "molestie-su-auraverse.md",
+   "path": "Community/molestie-su-auraverse.md",
+   "description": "Su AuraVerse nessuno deve sentirsi offeso, minacciato o a disagio. Se qualcuno ti insulta, ti perseguita o diffonde informazioni su di te, segnalalo: lo staff interviene.",
+   "headings": [
+    "Cosa conta come molestia",
+    "Cosa fare subito",
+    "Come segnalare",
+    "Cosa succede dopo"
+   ],
+   "text": "Su AuraVerse nessuno deve sentirsi offeso, minacciato o a disagio. Se qualcuno ti insulta, ti perseguita o diffonde informazioni su di te, segnalalo: lo staff interviene. Se sei in pericolo o qualcuno minaccia la tua sicurezza, contatta subito i servizi di emergenza: 112 in Italia, oppure il numero del tuo Paese. Cosa conta come molestia Il Regolamento di AuraVerse chiede rispetto per tutti. Non sono ammessi, ad esempio: offese, insulti o paragoni umilianti, anche verso chi non è presente; messaggi ripetuti e insistenti a chi ha chiesto di smettere; contenuti razzisti, discriminatori o NSFW; pubblicare dati personali, foto o conversazioni di altri senza il loro consenso. Cosa fare subito Non rispondere alle provocazioni: rischi solo di alimentarle. Raccogli le prove: fai screenshot dei messaggi o dei post, con nome utente, data e ora ben visibili. Segnala allo staff con le prove (vedi sotto). Come segnalare Email: scrivi a support@aurastudioitalia.it indicando il nome utente della persona, cosa è successo e allegando gli screenshot. Discord: scrivi a un membro dello staff sul server di Aura. Le segnalazioni vengono gestite con riservatezza: la persona segnalata non saprà chi l'ha segnalata. Cosa succede dopo Lo staff valuta la segnalazione e, se le regole sono state violate, applica una sanzione in base alla gravità: avvertimento, sospensione o ban. Alcuni comportamenti, come la diffamazione o la diffusione di dati personali, possono essere anche reati. In quei casi puoi rivolgerti alla Polizia Postale, oltre a segnalarli a noi."
+  },
+  {
+   "category": "Contatti",
+   "title": "Contattare il supporto",
+   "file": "contattare-il-supporto.md",
+   "path": "Contatti/contattare-il-supporto.md",
+   "description": "Non hai trovato la risposta nei documenti e Nyra non è riuscita ad aiutarti? Il team di Aura è a disposizione.",
+   "headings": [
+    "Email",
+    "Discord"
+   ],
+   "text": "Non hai trovato la risposta nei documenti e Nyra non è riuscita ad aiutarti? Il team di Aura è a disposizione. Email Scrivi a support@aurastudioitalia.it. Per una risposta più rapida indica: l'email del tuo Account Aura; l'app o il servizio che stai usando; cosa è successo, con eventuali messaggi di errore o screenshot. Discord Entra nel server Discord di Aura per parlare con lo staff e con la community. Il team di Aura non ti chiederà mai la password. Non condividerla con nessuno, nemmeno con chi dice di far parte dello staff."
+  },
+  {
+   "category": "Nyra",
+   "title": "Come usare Nyra",
+   "file": "come-usare-nyra.md",
+   "path": "Nyra/come-usare-nyra.md",
+   "description": "Nyra è l'assistente di intelligenza artificiale di Aura: le fai una domanda in italiano e ti aiuta con idee, testi, spiegazioni e dubbi di ogni giorno. È gratuita per tutti.",
+   "headings": [
+    "Iniziare",
+    "Scrivere richieste efficaci",
+    "Funzioni utili",
+    "Cose da sapere"
+   ],
+   "text": "Nyra è l'assistente di intelligenza artificiale di Aura: le fai una domanda in italiano e ti aiuta con idee, testi, spiegazioni e dubbi di ogni giorno. È gratuita per tutti. Iniziare Apri Nyra (la trovi anche nella Launchboard). Scrivi la tua richiesta nel campo Chiedi a Nyra… e premi Invio. Continua la conversazione: Nyra ricorda i messaggi precedenti della stessa chat. Scrivere richieste efficaci Sii specifico: invece di \"scrivi un'email\", prova \"scrivi un'email breve e formale al mio professore per chiedere un ricevimento\". Dai il contesto: per chi è il testo, quanto deve essere lungo, che tono usare. Chiedi modifiche: \"più corto\", \"più semplice\", \"fai un elenco puntato\" funzionano benissimo. Funzioni utili Funzione A cosa serve Allega file Fai leggere a Nyra un documento o un'immagine e chiedile di riassumerlo o spiegarlo. Ricerca sul web Forza Nyra a cercare fonti aggiornate online per il prossimo messaggio. Chat temporanea Una conversazione che non viene salvata. Cerca conversazioni Ritrova una chat passata. Salva in Aura Docs Salva un testo creato da Nyra direttamente nel tuo spazio di Aura Docs. Impostazioni Aggiungi istruzioni personali, ad esempio \"rispondi sempre in modo breve\". Se una chat diventa molto lunga, scrivi /chat-compact: Nyra la riassume nei punti più importanti, così le risposte restano precise. Cose da sapere Nyra è un'AI e può commettere errori: verifica le informazioni importanti, soprattutto su salute, soldi e questioni legali. Non condividere con Nyra password o dati sensibili. Se le risposte non ti sembrano corrette, leggi Nyra non risponde correttamente."
+  },
+  {
+   "category": "Nyra",
+   "title": "Nyra non risponde o risponde male",
+   "file": "nyra-non-risponde-correttamente.md",
+   "path": "Nyra/nyra-non-risponde-correttamente.md",
+   "description": "A volte Nyra può non rispondere, interrompersi o dare risposte imprecise. Ecco come capire cosa succede e come rimediare.",
+   "headings": [
+    "Nyra non risponde o mostra un errore",
+    "La risposta è sbagliata o inventata",
+    "Nyra non segue le mie istruzioni",
+    "Segnalare un problema"
+   ],
+   "text": "A volte Nyra può non rispondere, interrompersi o dare risposte imprecise. Ecco come capire cosa succede e come rimediare. Nyra non risponde o mostra un errore Controlla la connessione e ricarica la pagina. Riprova tra qualche minuto: il servizio potrebbe essere molto richiesto in quel momento. Se la risposta si interrompe a metà, chiedi semplicemente \"continua\". Se il problema riguarda tutte le app di Aura, leggi Un servizio Aura è offline o non funziona. La risposta è sbagliata o inventata Nyra è un'intelligenza artificiale: può sbagliare o dare per certe informazioni che non lo sono. Per ottenere risposte migliori: Riformula la domanda in modo più preciso e aggiungi il contesto che manca. Correggila: dille cosa è sbagliato (\"la data non è giusta, ricontrolla\") e chiedile di rivedere la risposta. Per notizie o dati recenti usa la ricerca sul web, così Nyra cerca fonti aggiornate. Verifica sempre le informazioni importanti con una fonte affidabile. Nyra non segue le mie istruzioni Controlla le istruzioni personali nelle impostazioni: potrebbero essere in conflitto con quello che chiedi. Nelle chat molto lunghe Nyra può perdere il filo: apri una nuova chat oppure scrivi /chat-compact per riassumere la conversazione. Segnalare un problema Se un errore si ripete o Nyra produce contenuti inappropriati, scrivi a support@aurastudioitalia.it con: la domanda che hai fatto; uno screenshot della risposta; il dispositivo e il browser che usi. Le tue segnalazioni ci aiutano a migliorare Nyra."
+  }
+ ]
+}

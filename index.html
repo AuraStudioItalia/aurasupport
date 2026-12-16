@@ -1,308 +1,283 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aura/Support</title>
-    <link rel="icon" type="image/png" href="images/aura.jpg">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    
-    <style>
-        :root {
-            /* Tema dinamico coerente con il sito principale */
-            --bg-gradient: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
-            --glass-bg: rgba(255, 255, 255, 0.6);
-            --text-main: #2d3436;
-            --text-muted: #636e72;
-            --accent: #F05BFF;
-            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
-            --popup-bg: rgba(255, 255, 255, 0.9);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-                --glass-bg: rgba(255, 255, 255, 0.05);
-                --text-main: #ffffff;
-                --text-muted: #b2bec3;
-                --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-                --popup-bg: rgba(20, 20, 35, 0.95);
-            }
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 40px 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            width: 100%;
-            margin-top: 40px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 50px;
-            animation: fadeInDown 0.8s ease;
-        }
-
-        header img.top-img {
-            width: 80px;
-            height: 80px;
-            margin-bottom: 20px;
-            border-radius: 100%;
-            filter: drop-shadow(0 10px 15px rgba(240, 91, 255, 0.3));
-        }
-
-        h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .highlight {
-            color: var(--accent);
-        }
-
-        /* Support Cards Grid */
-        .grid-support {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-        }
-
-        .support-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: var(--card-shadow);
-        }
-
-        .support-card:hover {
-            transform: scale(1.02);
-            background: rgba(240, 91, 255, 0.08);
-            border-color: var(--accent);
-        }
-
-        .support-card img {
-            width: 55px;
-            height: 55px;
-            border-radius: 15px;
-            object-fit: cover;
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .support-text h2 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .support-text p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        /* Contattaci Card - Special Style */
-        .contact-trigger {
-            margin-top: 30px;
-            background: linear-gradient(90deg, rgba(240, 91, 255, 0.1), transparent);
-            border: 2px dashed var(--accent);
-        }
-
-        /* Popup Overlay */
-        .popup-overlay {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(8px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .popup-content {
-            background: var(--popup-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: 30px;
-            text-align: center;
-            position: relative;
-            max-width: 400px;
-            width: 90%;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-
-        .popup-header h3 {
-            margin-bottom: 25px;
-            font-size: 1.4rem;
-        }
-
-        .contact-options {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .contact-btn {
-            flex: 1;
-            padding: 20px;
-            background: var(--glass-bg);
-            border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.1);
-            cursor: pointer;
-            transition: 0.3s;
-            text-decoration: none;
-            color: var(--text-main);
-        }
-
-        .contact-btn:hover {
-            background: var(--accent);
-            color: white;
-            transform: translateY(-5px);
-        }
-
-        .contact-btn i {
-            font-size: 2rem;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .close-popup {
-            position: absolute;
-            top: 15px; right: 20px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            opacity: 0.5;
-        }
-
-        /* Animations */
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; } to { opacity: 1; }
-        }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 1.5rem; }
-            .support-card { padding: 15px; }
-            .support-card img { width: 45px; height: 45px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api-nyra-temp-cloudflare.aurastudio-italia.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191119" media="(prefers-color-scheme: dark)">
+<title>Centro Supporto · Aura</title>
+<meta name="description" content="Ti serve aiuto? Puoi contare su di noi. Cerca nelle guide del supporto Aura, chiedi a Nyra o contatta il team.">
+<link rel="canonical" href="https://support.aurastudioitalia.it/">
+<link rel="icon" type="image/jpeg" href="images/aura.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;icon_names=apps,arrow_forward,arrow_upward,article,auto_awesome,bolt,build,chat_bubble,check,chevron_right,close,cloud_off,content_copy,description,edit_square,error,folder_open,forum,gavel,groups,home,info,language,lightbulb,mail,menu,north_east,payments,person,priority_high,refresh,schedule,search,search_off,send,shield_person,stop,support_agent,toc,topic,warning,widgets&amp;display=block">
+<link rel="stylesheet" href="assets/css/aura-base.css">
+<link rel="stylesheet" href="assets/css/support.css">
+<meta property="og:title" content="Centro Supporto Aura">
+<meta property="og:description" content="Ti serve aiuto? Puoi contare su di noi. Guide, assistente Nyra e contatto diretto con il team di Aura.">
+<meta property="og:image" content="https://aurastudioitalia.it/images/og-aura.jpg">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Aura Studio Italia">
+<meta property="og:url" content="https://support.aurastudioitalia.it/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/js/markdown.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/nyra.js" defer></script>
+<script src="assets/js/home.js" defer></script>
 </head>
-<body>
+<body class="page-home">
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 
-    <div class="container">
-        <header>
-            <img src="images/aura.jpg" alt="Aura Logo" class="top-img">
-            <h1>Come possiamo <span class="highlight">aiutarti</span>?<br>Supporto Aura 24/7</h1>
-        </header>
-
-        <div class="grid-support">
-            <div class="support-card" onclick="location.href='pages/reset.html'">
-                <img src="images/svg/key.svg" alt="Reset">
-                <div class="support-text">
-                    <h2>Recupero Password</h2>
-                    <p>Hai dimenticato le credenziali del tuo Account Aura?</p>
-                </div>
-            </div>
-
-            <div class="support-card" onclick="location.href='pages/banned-acc.html'">
-                <img src="images/svg/banned.svg" alt="Banned">
-                <div class="support-text">
-                    <h2>Account Disabilitato</h2>
-                    <p>Scopri perché il tuo profilo non è più accessibile.</p>
-                </div>
-            </div>
-
-            <div class="support-card" onclick="location.href='pages/banned-comm.html'">
-                <img src="images/svg/banned.svg" alt="Ban Community">
-                <div class="support-text">
-                    <h2>Ban dalla Community</h2>
-                    <p>Cosa fare se sei stato rimosso dai gruppi WhatsApp/Telegram.</p>
-                </div>
-            </div>
-
-            <div class="support-card" onclick="location.href='https://privacy.aurastudioitalia.it'">
-                <img src="images/svg/privacy.svg" alt="Privacy">
-                <div class="support-text">
-                    <h2>Centro Privacy</h2>
-                    <p>Gestione dei dati e termini di servizio.</p>
-                </div>
-            </div>
-
-            <div class="support-card contact-trigger" onclick="openPopup()">
-                <img src="images/svg/contact.svg" alt="Contatto Diretto">
-                <div class="support-text">
-                    <h2>Supporto Diretto</h2>
-                    <p>Parla con un membro del team Aura.</p>
-                </div>
-            </div>
-        </div>
+<!-- %%HEADER%% -->
+<header class="top-bar" id="top-bar">
+  <div class="top-bar-inner">
+    <a class="brand" href="index.html" aria-label="Centro Supporto Aura, vai all'inizio">
+      <img src="images/aura.jpg" width="40" height="40" alt="">
+      <span class="brand-name">Aura</span>
+      <span class="brand-tag">Supporto</span>
+    </a>
+    <nav class="nav-bar" aria-label="Navigazione principale">
+      <ul role="list">
+        <li><a class="nav-bar-link is-active" href="index.html" aria-current="page"><span class="icon icon-filled" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+        <li><a class="nav-bar-link" href="index.html#argomenti"><span class="icon" aria-hidden="true">topic</span><span>Argomenti</span></a></li>
+        <li><a class="nav-bar-link" href="index.html#contatti"><span class="icon" aria-hidden="true">mail</span><span>Contatti</span></a></li>
+        <li><a class="nav-bar-link" href="https://privacy.aurastudioitalia.it"><span class="icon" aria-hidden="true">shield_person</span><span>Privacy</span></a></li>
+        <li><a class="nav-bar-link" href="https://aurastudioitalia.it"><span class="icon" aria-hidden="true">home</span><span>Sito Aura</span></a></li>
+      </ul>
+    </nav>
+    <div class="top-bar-actions">
+      <button class="btn btn-filled btn-s top-cta" type="button" data-nyra=""><span class="icon icon-filled" aria-hidden="true">auto_awesome</span><span>Chiedi a Nyra</span></button>
+      <button class="icon-btn" type="button" id="menu-open" aria-label="Apri il menu" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><span class="icon" aria-hidden="true">menu</span></button>
     </div>
+  </div>
+</header>
 
-    <div class="popup-overlay" id="contactPopup">
-        <div class="popup-content">
-            <span class="close-popup" onclick="closePopup()">&times;</span>
-            <div class="popup-header">
-                <h3>Scegli come contattarci</h3>
-            </div>
-            <div class="contact-options">
-                <a href="mailto:support@aurastudioitalia.it" class="contact-btn">
-                    <i class="fa-solid fa-envelope"></i>
-                    <span>Email</span>
-                </a>
-                <a href="https://discord.gg/JQJyEuufU9" target="_blank" class="contact-btn">
-                    <i class="fa-brands fa-discord"></i>
-                    <span>Discord</span>
-                </a>
-            </div>
-        </div>
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer-head">
+    <p class="title-l" id="drawer-title">Menu</p>
+    <button class="icon-btn" type="button" data-close-dialog aria-label="Chiudi il menu"><span class="icon" aria-hidden="true">close</span></button>
+  </div>
+  <nav aria-label="Menu completo">
+    <ul role="list" class="drawer-list">
+      <li><a class="drawer-link is-active" href="index.html" aria-current="page"><span class="icon icon-filled" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+      <li><a class="drawer-link" href="index.html#argomenti"><span class="icon" aria-hidden="true">topic</span><span>Argomenti</span></a></li>
+      <li><a class="drawer-link" href="index.html#contatti"><span class="icon" aria-hidden="true">mail</span><span>Contatti</span></a></li>
+    </ul>
+    <hr class="divider">
+    <p class="drawer-label">Aura</p>
+    <ul role="list" class="drawer-list">
+      <li><a class="drawer-link" href="https://aurastudioitalia.it"><span class="icon" aria-hidden="true">home</span><span>Sito di Aura</span></a></li>
+      <li><a class="drawer-link" href="https://apps.aurastudioitalia.it"><span class="icon" aria-hidden="true">apps</span><span>Launchboard</span></a></li>
+      <li><a class="drawer-link" href="https://privacy.aurastudioitalia.it"><span class="icon" aria-hidden="true">shield_person</span><span>Centro Privacy</span></a></li>
+      <li><a class="drawer-link" href="https://discord.gg/JQJyEuufU9"><span class="icon" aria-hidden="true">forum</span><span>Community su Discord</span></a></li>
+    </ul>
+  </nav>
+  <div class="drawer-foot">
+    <button class="btn btn-filled btn-m" type="button" data-nyra=""><span class="icon icon-filled" aria-hidden="true">auto_awesome</span><span>Chiedi a Nyra</span></button>
+  </div>
+</dialog>
+<!-- %%/HEADER%% -->
+
+<main id="contenuto" tabindex="-1">
+
+  <!-- Intestazione con ricerca -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-scene" data-parallax aria-hidden="true">
+      <span class="blob blob-1 shape-cookie12"></span>
+      <span class="blob blob-2 shape-clover8"></span>
+      <span class="blob blob-3 shape-sunny"></span>
+      <span class="blob blob-4 shape-cookie6"></span>
+      <span class="blob blob-5 shape-burst"></span>
+      <span class="blob blob-6 shape-clover4"></span>
     </div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="kicker"><span class="icon icon-filled" aria-hidden="true">support_agent</span>Centro Supporto Aura</p>
+        <h1 class="display" id="hero-title">Ti serve aiuto?<br><span class="grad">Puoi contare su di noi</span></h1>
+        <p class="lead">Cerca tra le guide del supporto, chiedi a Nyra o parla direttamente con il team: ti aiutiamo a tornare a fare quello che ti piace.</p>
+      </div>
 
-    <script>
-        function openPopup() {
-            const popup = document.getElementById('contactPopup');
-            popup.style.display = 'flex';
-        }
+      <form class="search" id="hero-search" data-search role="search" autocomplete="off">
+        <div class="search-bar">
+          <span class="icon search-leading" aria-hidden="true">search</span>
+          <label class="visually-hidden" for="hero-search-input">Cerca nella documentazione</label>
+          <input id="hero-search-input" type="search" placeholder="Cerca: password, account bloccato, community…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hero-search-list" enterkeyhint="search" spellcheck="false">
+          <button class="icon-btn search-clear" type="button" data-search-clear aria-label="Cancella la ricerca"><span class="icon" aria-hidden="true">close</span></button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button class="btn btn-filled btn-m search-nyra" type="button" data-nyra="" aria-label="Chiedi a Nyra"><span class="icon icon-filled" aria-hidden="true">auto_awesome</span><span class="search-nyra-label">Chiedi a Nyra</span></button>
+        </div>
+        <div class="search-panel" id="hero-search-list" role="listbox" aria-label="Risultati della ricerca" hidden></div>
+        <p class="visually-hidden" role="status" data-search-status></p>
+      </form>
 
-        function closePopup() {
-            const popup = document.getElementById('contactPopup');
-            popup.style.display = 'none';
-        }
+      <div class="hero-popular" hidden>
+        <p class="hero-popular-label">Inizia da qui</p>
+        <ul class="chips" id="popular" role="list"></ul>
+      </div>
+    </div>
+  </section>
 
-        // Chiudi popup cliccando fuori dal contenuto
-        window.onclick = function(event) {
-            const popup = document.getElementById('contactPopup');
-            if (event.target == popup) {
-                closePopup();
-            }
-        }
-    </script>
+  <!-- Argomenti -->
+  <section class="section-tight" id="argomenti" aria-labelledby="topics-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker"><span class="icon" aria-hidden="true">topic</span>Documentazione</p>
+        <h2 class="headline" id="topics-title">Sfoglia per argomento</h2>
+        <p class="lead"><span id="docs-count">Le</span> guide scritte dal team di Aura, divise per argomento.</p>
+      </div>
+      <div class="topics" id="topics" aria-busy="true">
+        <div class="topic-skeleton" aria-hidden="true"></div>
+        <div class="topic-skeleton" aria-hidden="true"></div>
+        <div class="topic-skeleton" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
 
+  <!-- Nyra -->
+  <section class="section-tight" aria-labelledby="nyra-promo-title">
+    <div class="wrap">
+      <div class="nyra-promo reveal">
+        <div class="nyra-promo-art" aria-hidden="true">
+          <span class="nyra-orb shape-cookie9"></span>
+          <span class="nyra-orb nyra-orb-2 shape-sunny"></span>
+          <span class="icon icon-filled">auto_awesome</span>
+        </div>
+        <div class="nyra-promo-copy">
+          <p class="kicker"><span class="icon icon-filled" aria-hidden="true">bolt</span>Risposte in pochi secondi</p>
+          <h2 class="headline" id="nyra-promo-title">Chiedi a Nyra</h2>
+          <p class="lead">L'assistente AI di Aura legge la documentazione del supporto e ti spiega cosa fare, passo dopo passo. Disponibile a qualsiasi ora.</p>
+          <form class="nyra-ask" data-nyra-form>
+            <label class="visually-hidden" for="nyra-ask-input">Fai una domanda a Nyra</label>
+            <input id="nyra-ask-input" type="text" placeholder="Es. non riesco ad accedere al mio account" maxlength="2000" autocomplete="off" enterkeyhint="send">
+            <button class="btn btn-filled btn-m" type="submit"><span>Chiedi</span><span class="icon" aria-hidden="true">arrow_forward</span></button>
+          </form>
+          <ul class="chips nyra-promo-chips" role="list">
+            <li><button class="chip chip-link nyra-chip" type="button" data-nyra="Non ricevo l'email per reimpostare la password">Non ricevo l'email di recupero</button></li>
+            <li><button class="chip chip-link nyra-chip" type="button" data-nyra="Il mio account è stato bloccato, cosa posso fare?">Account bloccato</button></li>
+            <li><button class="chip chip-link nyra-chip" type="button" data-nyra="Come posso contattare una persona del team?">Parlare con una persona</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accesso rapido -->
+  <section class="section-tight" aria-labelledby="quick-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker"><span class="icon" aria-hidden="true">bolt</span>Accesso rapido</p>
+        <h2 class="headline" id="quick-title">Tutto quello che ti serve</h2>
+      </div>
+      <ul class="quick" role="list">
+        <li class="reveal"><a class="card card-link quick-card" href="https://apps.aurastudioitalia.it">
+          <span class="quick-icon tone-primary shape-cookie6" aria-hidden="true"><span class="icon icon-filled">apps</span></span>
+          <span class="title-m">Launchboard</span><span class="quick-text">Accedi al tuo account e a tutte le app di Aura.</span>
+          <span class="icon quick-go" aria-hidden="true">north_east</span></a></li>
+        <li class="reveal"><a class="card card-link quick-card" href="https://privacy.aurastudioitalia.it">
+          <span class="quick-icon tone-tertiary shape-clover4" aria-hidden="true"><span class="icon icon-filled">shield_person</span></span>
+          <span class="title-m">Centro Privacy</span><span class="quick-text">Gestione dei dati, Privacy Policy e Termini di Servizio.</span>
+          <span class="icon quick-go" aria-hidden="true">north_east</span></a></li>
+        <li class="reveal"><a class="card card-link quick-card" href="https://aurastudioitalia.it/extras/rules.html">
+          <span class="quick-icon tone-secondary shape-sunny" aria-hidden="true"><span class="icon icon-filled">gavel</span></span>
+          <span class="title-m">Regolamento</span><span class="quick-text">Le regole della community AuraVerse.</span>
+          <span class="icon quick-go" aria-hidden="true">north_east</span></a></li>
+        <li class="reveal"><a class="card card-link quick-card" href="https://aurastudioitalia.it/progetti.html">
+          <span class="quick-icon tone-primary shape-clover8" aria-hidden="true"><span class="icon icon-filled">widgets</span></span>
+          <span class="title-m">App e progetti</span><span class="quick-text">Scopri tutte le app gratuite e open source di Aura.</span>
+          <span class="icon quick-go" aria-hidden="true">north_east</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contatti -->
+  <section class="section-tight" id="contatti" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div class="contact-copy">
+          <p class="kicker"><span class="icon" aria-hidden="true">person</span>Supporto diretto</p>
+          <h2 class="headline" id="contact-title">Preferisci parlare con una persona?</h2>
+          <p class="lead">Il team di Aura risponde personalmente a ogni richiesta. Scrivici con l'email del tuo account e una descrizione del problema.</p>
+        </div>
+        <div class="contact-options">
+          <div class="card contact-card">
+            <span class="contact-icon shape-cookie9" aria-hidden="true"><span class="icon icon-filled">mail</span></span>
+            <div>
+              <h3 class="title-m">Email</h3>
+              <p>support@aurastudioitalia.it</p>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-filled btn-s" href="mailto:support@aurastudioitalia.it"><span class="icon" aria-hidden="true">send</span><span>Scrivi</span></a>
+              <button class="btn btn-tonal btn-s" type="button" data-copy="support@aurastudioitalia.it"><span class="icon" aria-hidden="true">content_copy</span><span class="btn-label">Copia</span></button>
+            </div>
+          </div>
+          <div class="card contact-card">
+            <span class="contact-icon contact-icon-discord shape-clover8" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span>
+            <div>
+              <h3 class="title-m">Discord</h3>
+              <p>Parla con lo staff e con la community.</p>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-tonal btn-s" href="https://discord.gg/JQJyEuufU9" target="_blank" rel="noopener noreferrer"><span>Entra nel server</span><span class="icon" aria-hidden="true">north_east</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- %%FOOTER%% -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="images/aura.jpg" width="40" height="40" alt="">
+          <span class="brand-name">Aura Studio Italia</span>
+        </a>
+        <p>Un collettivo di giovani sviluppatori italiani. Creiamo app gratuite e open source per semplificare la vita di tutti i giorni.</p>
+      </div>
+      <nav class="footer-col" aria-labelledby="footer-col-0">
+        <h2 class="title-s" id="footer-col-0">Supporto</h2>
+        <ul role="list">
+          <li><a href="index.html#argomenti">Argomenti</a></li>
+          <li><a href="index.html#nyra" data-nyra="">Chiedi a Nyra</a></li>
+          <li><a href="index.html#contatti">Contatta il team</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-col-1">
+        <h2 class="title-s" id="footer-col-1">Aura</h2>
+        <ul role="list">
+          <li><a href="https://aurastudioitalia.it">Sito di Aura</a></li>
+          <li><a href="https://apps.aurastudioitalia.it">Launchboard</a></li>
+          <li><a href="https://aurastudioitalia.it/progetti.html">App e progetti</a></li>
+          <li><a href="https://discord.gg/JQJyEuufU9">Discord</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-col-2">
+        <h2 class="title-s" id="footer-col-2">Legale</h2>
+        <ul role="list">
+          <li><a href="https://privacy.aurastudioitalia.it">Centro Privacy</a></li>
+          <li><a href="https://privacy.aurastudioitalia.it/tos.html">Termini di Servizio</a></li>
+          <li><a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a></li>
+          <li><a href="https://aurastudioitalia.it/extras/rules.html">Regolamento AuraVerse</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Aura Studio Italia · Codice aperto con licenze GNU</p>
+      <p>Centro Supporto</p>
+    </div>
+  </div>
+</footer>
+<!-- %%/FOOTER%% -->
 </body>
 </html>
