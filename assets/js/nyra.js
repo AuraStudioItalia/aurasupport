@@ -115,6 +115,8 @@
     sheet.addEventListener('click', function (e) {
       var s = e.target.closest('[data-suggest]');
       if (s) { ask(s.getAttribute('data-suggest')); return; }
+      var login = e.target.closest('[data-login]');
+      if (login) { Aura.auth.login(login.getAttribute('data-login')); return; }
       var retry = e.target.closest('[data-retry]');
       if (retry) { retry.closest('.nyra-msg').remove(); ask(retry.getAttribute('data-retry'), true); }
     });
@@ -196,12 +198,20 @@
     setBusy(true);
     statusEl.textContent = 'Nyra sta scrivendo…';
 
-    Aura.loadIndex().catch(function () { return { categories: [], docs: [] }; }).then(function (index) {
+    var authed = Aura.auth ? Aura.auth.token() : Promise.resolve(null);
+    authed.then(function (token) {
+      if (!token) { loginRequired(bot, bubble, question); return null; }
+      return Aura.loadIndex().catch(function () { return { categories: [], docs: [] }; }).then(function (index) {
+        return [index, token];
+      });
+    }).then(function (args) {
+      if (!args) return;
+      var index = args[0];
       var ctx = pickContext(index, question);
       controller = new AbortController();
       return fetch(API, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + args[1] },
         body: JSON.stringify({
           message: question,
           history: history.slice(-MAX_HISTORY),
@@ -260,6 +270,20 @@
       setBusy(false);
       if (sheet.open) input.focus();
     });
+  }
+
+  // Nyra richiede l'accesso: mostro il pulsante per il login centrale.
+  function loginRequired(bot, bubble, question) {
+    bot.classList.remove('is-streaming');
+    var canLogin = Aura.auth && Aura.auth.available;
+    bubble.innerHTML = '<p><strong>Accedi per usare Nyra.</strong> Per parlare con Nyra serve il tuo account Aura. Dopo l\'accesso torni qui e la tua domanda viene inviata da sola.</p>' +
+      '<p>Non riesci ad accedere (password dimenticata, account disabilitato)? Le guide del supporto restano disponibili senza accesso, oppure <a href="mailto:support@aurastudioitalia.it">scrivi al team</a>.</p>' +
+      '<div class="nyra-actions">' +
+        (canLogin ? '<button class="btn btn-filled btn-s" type="button" data-login="' + esc(question) + '"><span class="icon" aria-hidden="true">person</span>Accedi</button>' : '') +
+        '<a class="btn btn-text btn-s" href="mailto:support@aurastudioitalia.it"><span class="icon" aria-hidden="true">mail</span>Scrivi al team</a>' +
+      '</div>';
+    statusEl.textContent = 'Accesso richiesto per usare Nyra.';
+    scrollDown(true);
   }
 
   function finish(bot, bubble, reply, sources) {
@@ -377,6 +401,12 @@
 
   // Apertura diretta con #nyra o ?nyra=domanda nell'indirizzo.
   document.addEventListener('aura:ready', function () {
+    // Ritorno dal login: riapro Nyra con la domanda lasciata in sospeso
+    var pending = Aura.auth ? Aura.auth.takePending() : null;
+    if (pending) {
+      Aura.auth.ready.then(function () { open(pending === '#open' ? '' : pending); });
+      return;
+    }
     var params = new URLSearchParams(location.search);
     if (params.has('nyra')) open(params.get('nyra'));
     else if (location.hash === '#nyra') open();

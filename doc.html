@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api-nyra-temp-cloudflare.aurastudio-italia.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://account.aurastudioitalia.it https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api-nyra-temp-cloudflare.aurastudio-italia.workers.dev https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://myauraid-f03c6.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fff7fa" media="(prefers-color-scheme: light)">
@@ -26,7 +26,11 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/js/markdown.js" defer></script>
+<script src="https://account.aurastudioitalia.it/aura-auth.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js" defer></script>
 <script src="assets/js/app.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
 <script src="assets/js/nyra.js" defer></script>
 <script src="assets/js/doc.js" defer></script>
 </head>
