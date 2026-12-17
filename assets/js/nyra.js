@@ -12,6 +12,7 @@
   var md = window.AuraMarkdown;
   var esc = md.escape;
 
+  var gate;
   var sheet, log, form, input, sendBtn, emptyState, statusEl;
   var history = [];
   var busy = false;
@@ -87,6 +88,12 @@
           '</ul>' +
         '</div>' +
       '</div>' +
+      '<div class="nyra-empty" id="nyra-gate" hidden>' +
+        '<span class="nyra-hero-shape" aria-hidden="true"><span class="shape-sunny"></span><span class="icon icon-filled">person</span></span>' +
+        '<p class="title-l">Accedi per usare Nyra</p>' +
+        '<p class="nyra-empty-text">Per motivi di sicurezza, devi accedere prima di usare Nyra. Ma non preoccuparti! Le documentazioni restano comunque disponibili anche senza account.</p>' +
+        '<div class="nyra-actions"><button class="btn btn-filled btn-m" type="button" data-login=""><span class="icon" aria-hidden="true">person</span>Login</button></div>' +
+      '</div>' +
       '<form class="nyra-composer" id="nyra-form">' +
         '<label class="visually-hidden" for="nyra-input">Scrivi la tua domanda per Nyra</label>' +
         '<textarea id="nyra-input" rows="1" maxlength="2000" placeholder="Scrivi la tua domanda…" autocomplete="off" enterkeyhint="send"></textarea>' +
@@ -102,6 +109,7 @@
     sendBtn = sheet.querySelector('#nyra-send');
     emptyState = sheet.querySelector('#nyra-empty');
     statusEl = sheet.querySelector('#nyra-status');
+    gate = sheet.querySelector('#nyra-gate');
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -136,6 +144,19 @@
     });
 
     restore();
+    updateGate();
+    document.addEventListener('aura:auth', updateGate);
+  }
+
+  // Senza accesso Nyra mostra solo l'invito al login, al posto della chat.
+  function updateGate() {
+    if (!sheet) return;
+    var locked = !(Aura.auth && Aura.auth.user());
+    gate.hidden = !locked;
+    log.hidden = locked;
+    form.hidden = locked;
+    sheet.querySelector('#nyra-reset').hidden = locked;
+    sheet.classList.toggle('is-locked', locked);
   }
 
   function history_replace() {
@@ -276,10 +297,9 @@
   function loginRequired(bot, bubble, question) {
     bot.classList.remove('is-streaming');
     var canLogin = Aura.auth && Aura.auth.available;
-    bubble.innerHTML = '<p><strong>Accedi per usare Nyra.</strong> Per parlare con Nyra serve il tuo account Aura. Dopo l\'accesso torni qui e la tua domanda viene inviata da sola.</p>' +
-      '<p>Non riesci ad accedere (password dimenticata, account disabilitato)? Le guide del supporto restano disponibili senza accesso, oppure <a href="mailto:support@aurastudioitalia.it">scrivi al team</a>.</p>' +
+    bubble.innerHTML = '<p>Per motivi di sicurezza, devi accedere prima di usare Nyra. Ma non preoccuparti! Le documentazioni restano comunque disponibili anche senza account.</p>' +
       '<div class="nyra-actions">' +
-        (canLogin ? '<button class="btn btn-filled btn-s" type="button" data-login="' + esc(question) + '"><span class="icon" aria-hidden="true">person</span>Accedi</button>' : '') +
+        (canLogin ? '<button class="btn btn-filled btn-s" type="button" data-login="' + esc(question) + '"><span class="icon" aria-hidden="true">person</span>Login</button>' : '') +
         '<a class="btn btn-text btn-s" href="mailto:support@aurastudioitalia.it"><span class="icon" aria-hidden="true">mail</span>Scrivi al team</a>' +
       '</div>';
     statusEl.textContent = 'Accesso richiesto per usare Nyra.';
@@ -372,9 +392,17 @@
       sheet.showModal();
       document.body.classList.add('has-dialog');
     }
-    scrollDown(true);
-    if (question && String(question).trim()) ask(question);
-    else window.setTimeout(function () { input.focus(); }, 50);
+    var ready = Aura.auth ? Aura.auth.ready : Promise.resolve();
+    ready.then(function () {
+      updateGate();
+      if (!gate.hidden) { // non collegato: resta l'invito al login
+        gate.querySelector('[data-login]').setAttribute('data-login', question ? String(question) : '');
+        return;
+      }
+      scrollDown(true);
+      if (question && String(question).trim()) ask(question);
+      else window.setTimeout(function () { input.focus(); }, 50);
+    });
   }
 
   Aura.nyra = {
